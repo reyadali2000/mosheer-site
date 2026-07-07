@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #070D1F;
+  --navy: #0B132B;
+  --card: #0F1A3A;
+  --gold: #D4AF37;
+  --gold2: #F3E5AB;
+  --cyan: #00F0FF;
+  --font-cairo: var(--font-cairo-var);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: #F8F9FA;
+  --font-sans: var(--font-cairo);
+  --font-mono: var(--font-geist-mono);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: #F8F9FA;
+  font-family: var(--font-sans), Arial, sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* ── Custom Cursor ── */
+.cursor-dot {
+  width: 8px; height: 8px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid var(--cyan);
+  border-radius: 50%;
+  position: fixed; pointer-events: none; z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.15s ease-out, width 0.25s, height 0.25s, border-color 0.25s;
+}
+.cursor-dot.hover { width: 14px; height: 14px; background: var(--cyan); }
+.cursor-ring.hover { width: 56px; height: 56px; border-color: var(--gold); }
+
+/* ── Scroll Progress ── */
+.scroll-bar {
+  position: fixed; top: 0; left: 0; height: 3px;
+  background: linear-gradient(to right, var(--gold), var(--cyan));
+  z-index: 9997;
+  transform-origin: left;
+}
+
+/* ── Gold Gradient Text ── */
+.gold-text {
+  background: linear-gradient(90deg, #D4AF37 0%, #F3E5AB 50%, #D4AF37 100%);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+/* ── Glitch ── */
+.glitch {
+  position: relative;
+  animation: glitch-base 5s infinite;
+}
+.glitch::before, .glitch::after {
+  content: attr(data-text);
+  position: absolute; top: 0; left: 0; width: 100%;
+  background: linear-gradient(90deg,#D4AF37,#F3E5AB,#D4AF37);
+  background-size: 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.glitch::before {
+  animation: glitch-1 5s infinite;
+  clip-path: polygon(0 0, 100% 0, 100% 35%, 0 35%);
+}
+.glitch::after {
+  animation: glitch-2 5s infinite;
+  clip-path: polygon(0 65%, 100% 65%, 100% 100%, 0 100%);
+}
+@keyframes glitch-base { 0%,90%,100%{transform:translate(0)} 92%{transform:translate(-2px,1px)} 94%{transform:translate(2px,-1px)} 96%{transform:translate(0)} }
+@keyframes glitch-1 { 0%,90%,100%{transform:translate(0);opacity:0} 92%{transform:translate(-4px,0);opacity:.8} 94%{transform:translate(0);opacity:0} }
+@keyframes glitch-2 { 0%,90%,100%{transform:translate(0);opacity:0} 93%{transform:translate(4px,0);opacity:.8} 95%{transform:translate(0);opacity:0} }
+
+/* ── Floating Particles ── */
+.particle {
+  position: absolute; border-radius: 50%; pointer-events: none;
+  animation: float-particle linear infinite;
+}
+@keyframes float-particle {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: .6; }
+  100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+}
+
+/* ── Glow Blob ── */
+.blob {
+  position: absolute; border-radius: 50%; filter: blur(80px);
+  pointer-events: none; animation: pulse-blob 8s ease-in-out infinite;
+}
+@keyframes pulse-blob {
+  0%,100% { transform: scale(1) translate(0,0); }
+  33% { transform: scale(1.15) translate(20px,-20px); }
+  66% { transform: scale(.9) translate(-20px,20px); }
+}
+
+/* ── Gradient Border ── */
+.grad-border {
+  position: relative;
+}
+.grad-border::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, rgba(212,175,55,.4), rgba(0,240,255,.2), transparent);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+.grad-border:hover::before {
+  background: linear-gradient(135deg, var(--gold), var(--cyan));
+  transition: background 0.4s;
+}
+
+/* ── Typewriter cursor ── */
+.typewriter-cursor::after {
+  content: '|';
+  color: var(--gold);
+  animation: blink 1s step-end infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+/* ── Card 3D ── */
+.card-3d {
+  transform-style: preserve-3d;
+  transition: transform 0.05s linear;
+}
+
+/* ── Neon button ── */
+.btn-neon {
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.btn-neon::before {
+  content: '';
+  position: absolute; top: 50%; left: 50%;
+  width: 0; height: 0;
+  background: rgba(212,175,55,.15);
+  border-radius: 50%;
+  transform: translate(-50%,-50%);
+  transition: width 0.5s, height 0.5s;
+}
+.btn-neon:hover::before { width: 300px; height: 300px; }
+
+/* ── Scroll reveal utilities ── */
+.reveal { opacity: 0; transform: translateY(40px); }
+.reveal.visible { opacity: 1; transform: translateY(0); transition: opacity .7s ease, transform .7s ease; }
+
+/* ── Stats number ── */
+.stat-num { font-variant-numeric: tabular-nums; }
+
+/* ── Section divider ── */
+.divider {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), var(--cyan), transparent);
+  opacity: .25;
+}
+
+/* ── Image overlay on hover ── */
+.work-img { transition: transform .6s cubic-bezier(.25,.46,.45,.94); }
+.work-card:hover .work-img { transform: scale(1.08); }
