@@ -9,7 +9,7 @@ const WORDS = ["تطبيقات الويب", "تطبيقات الموبايل", "
 const WORKS = [
   { id: 1, title: " متجر عالم العسل", cat: "متجر إلكتروني", desc: "منصة تجارة إلكترونية متكاملة بتصميم عصري.", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80", tag: "ويب" },
   { id: 2, title: "تطبيق حضور", cat: "تطبيق موبايل", desc: "تطبيق إدارة حضور ذكي مرتبط بالموارد البشرية.", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80", tag: "موبايل" },
-  { id: 3, title: "منصة موشيير", cat: "موقع تعريفي", desc: "صفحة هبوط احترافية تعزز التحويل والمبيعات.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80", tag: "ويب" },
+  { id: 3, title: "منصة مشير", cat: "موقع تعريفي", desc: "صفحة هبوط احترافية تعزز التحويل والمبيعات.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80", tag: "ويب" },
   { id: 4, title: "نظام مبيعات", cat: "تطبيق موبايل", desc: "نظام متكامل لإدارة المخزون ونقاط البيع.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80", tag: "موبايل" },
 ];
 const SERVICES_DATA = {
@@ -307,7 +307,7 @@ export default function Home() {
               <div className="absolute bottom-6 right-0 w-[90%] bg-[#0B132B]/95 backdrop-blur-md border border-white/10 rounded-[2rem] p-8 shadow-2xl transition-all duration-500 group-hover:border-[#D4AF37]/40 group-hover:-translate-y-2">
                 <h3 className="text-xl font-bold mb-3 text-white group-hover:text-[#D4AF37] transition-colors">{w.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed">{w.desc}</p>
-                
+
                 {/* Number Badge */}
                 <div className="absolute -bottom-6 left-8 w-14 h-14 bg-[#070D1F] border border-white/10 rounded-2xl flex items-center justify-center font-black text-xl text-white shadow-lg group-hover:border-[#D4AF37]/50 group-hover:text-[#D4AF37] transition-colors duration-500">
                   {w.id}
@@ -354,7 +354,7 @@ export default function Home() {
             >
               {SERVICES_DATA[serviceCat as keyof typeof SERVICES_DATA].map((s, i) => (
                 <div key={s.id} className={`${s.cols} ${s.rows} bg-[#0A1020]/80 border border-white/5 rounded-3xl p-8 relative group overflow-hidden hover:border-white/10 transition-colors backdrop-blur-sm`}>
-                  
+
                   {/* Subtle diagonal striped background for card */}
                   <div className="absolute inset-0 opacity-[0.03] bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,#fff_10px,#fff_11px)] pointer-events-none" />
 
@@ -362,7 +362,7 @@ export default function Home() {
                     <div className="absolute top-0 left-0 w-12 h-12 bg-[#1A2235] rounded-xl flex items-center justify-center border border-white/5 group-hover:scale-110 transition-transform">
                       <s.icon size={20} className="text-gray-300" />
                     </div>
-                    
+
                     <div className="mt-16 text-right">
                       <h4 className="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-white transition-colors">{s.title}</h4>
                       <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
@@ -428,7 +428,7 @@ export default function Home() {
             <h2 className="text-4xl md:text-5xl font-extrabold gold-text">تواصل معنا</h2>
           </motion.div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-            {[{ icon: Phone, label: "الهاتف", val: "+967 777306393" }, { icon: Mail, label: "البريد", val: "info@mushir.sa" }, { icon: MapPin, label: "الموقع", val: " اليمن - صنعاء " }].map((c, i) => (
+            {[{ icon: Phone, label: "الهاتف", val: "+967 777306393" }, { icon: Mail, label: "الهاتف", val: "+967 775938852" }, { icon: MapPin, label: "الموقع", val: " اليمن - صنعاء " }].map((c, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}
                 whileHover={{ y: -4, borderColor: "rgba(212,175,55,.4)" }}
                 className="grad-border p-5 bg-[#0F1A3A] rounded-2xl flex gap-4 items-center border border-white/5">
@@ -442,7 +442,7 @@ export default function Home() {
               </motion.div>
             ))}
           </div>
-          
+
         </div>
       </section>
 
