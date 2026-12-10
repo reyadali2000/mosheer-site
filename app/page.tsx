@@ -1,7 +1,7 @@
 "use client";
 import { motion, useScroll, useSpring, useTransform, AnimatePresence } from "framer-motion";
 import { useState, useEffect, useRef } from "react";
-import { Globe, Smartphone, TrendingUp, ExternalLink, ChevronDown, Phone, Mail, MapPin, Menu, X, Star, Zap, Shield, Code, Settings, Megaphone, CheckCircle } from "lucide-react";
+import { Globe, Smartphone, TrendingUp, ExternalLink, ChevronDown, Phone, MapPin, Menu, X, Star, Zap, Shield, Code, Settings, Megaphone, CheckCircle, MessageCircle } from "lucide-react";
 import { useTypewriter, useCounter, useTilt } from "./hooks";
 
 /* ── data ── */
@@ -19,9 +19,10 @@ type WorkItem = {
 const WORKS: WorkItem[] = [
   { id: 1, title: "متجر مكة للأثاث والمفروشات", cat: "متجر إلكتروني", desc: "متجر إلكتروني متكامل لعرض وبيع الأثاث والمفروشات بتجربة تسوق عصرية وسلسة.", img: "/works/makkah-furniture.png", tag: "ويب", isLogo: true },
   { id: 2, title: "متجر عالم العسل", cat: "متجر إلكتروني", desc: "منصة تجارة إلكترونية متكاملة بتصميم عصري.", img: "/works/honey-world.png", tag: "ويب", isLogo: true },
-  { id: 3, title: "تطبيق حضور", cat: "تطبيق موبايل", desc: "تطبيق إدارة حضور ذكي مرتبط بالموارد البشرية.", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80", tag: "موبايل" },
-  { id: 4, title: "منصة مشير", cat: "موقع تعريفي", desc: "صفحة هبوط احترافية تعزز التحويل والمبيعات.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80", tag: "ويب" },
-  { id: 5, title: "نظام مبيعات", cat: "تطبيق موبايل", desc: "نظام متكامل لإدارة المخزون ونقاط البيع.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80", tag: "موبايل" },
+  { id: 3, title: "نظام إدارة الجودة وسلامة الغذاء - سلسال العين", cat: "نظام إدارة جودة", desc: "نظام متكامل لإدارة الجودة ومراقبة معايير سلامة الغذاء وتتبع الفحوصات والتقارير لشركة سلسال العين.", img: "/works/selsal-quality.png", tag: "ويب", isLogo: true },
+  { id: 4, title: "تطبيق حضور", cat: "تطبيق موبايل", desc: "تطبيق إدارة حضور ذكي مرتبط بالموارد البشرية.", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80", tag: "موبايل" },
+  { id: 5, title: "منصة مشير", cat: "موقع تعريفي", desc: "صفحة هبوط احترافية تعزز التحويل والمبيعات.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80", tag: "ويب" },
+  { id: 6, title: "نظام مبيعات", cat: "تطبيق موبايل", desc: "نظام متكامل لإدارة المخزون ونقاط البيع.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80", tag: "موبايل" },
 ];
 const SERVICES_DATA = {
   "التقنية": [
@@ -131,6 +132,29 @@ export default function Home() {
   const [menu, setMenu] = useState(false);
   const [filter, setFilter] = useState("الكل");
   const [serviceCat, setServiceCat] = useState("التقنية");
+  const [orderOpen, setOrderOpen] = useState(false);
+  const [form, setForm] = useState({
+    name: "",
+    phone: "",
+    service: "تصميم وتطوير موقع إلكتروني",
+    stage: "فكرة جديدة",
+    details: "",
+  });
+
+  const handleOrderSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    const lines = [
+      "مرحباً فريق مشير، لدي طلب مشروع جديد:",
+      `• الاسم / النشاط: ${form.name.trim()}`,
+      `• رقم التواصل: ${form.phone.trim()}`,
+      `• نوع الخدمة: ${form.service}`,
+      `• حالة المشروع: ${form.stage}`,
+      form.details.trim() ? `• التفاصيل: ${form.details.trim()}` : "",
+    ].filter(Boolean);
+    const url = `https://wa.me/967777306393?text=${encodeURIComponent(lines.join("\n"))}`;
+    window.open(url, "_blank", "noopener,noreferrer");
+    setOrderOpen(false);
+  };
   const heroRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: heroRef });
   const heroY = useTransform(scrollYProgress, [0, 1], [0, 200]);
@@ -157,10 +181,10 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <motion.a whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(212,175,55,.5)" }} whileTap={{ scale: .97 }}
-            href="#تواصل معنا" className="btn-neon hidden md:block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-6 py-2 rounded-lg text-sm font-bold">
+          <motion.button type="button" onClick={() => setOrderOpen(true)} whileHover={{ scale: 1.05, boxShadow: "0 0 20px rgba(212,175,55,.5)" }} whileTap={{ scale: .97 }}
+            className="btn-neon hidden md:block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-6 py-2 rounded-lg text-sm font-bold cursor-pointer">
             ابدأ معنا
-          </motion.a>
+          </motion.button>
           <button onClick={() => setMenu(!menu)} aria-label={menu ? "إغلاق القائمة" : "فتح القائمة"} className="md:hidden text-[#D4AF37] p-1.5 rounded-lg hover:bg-white/5 transition-colors">{menu ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
         <AnimatePresence>
@@ -170,10 +194,10 @@ export default function Home() {
               {["الرئيسية", "خدماتنا", "أعمالنا", "تواصل معنا"].map(n => (
                 <a key={n} href={`#${n}`} onClick={() => setMenu(false)} className="text-gray-300 hover:text-[#D4AF37] transition-colors py-1.5 border-b border-white/5 last:border-b-0">{n}</a>
               ))}
-              <a href="#تواصل معنا" onClick={() => setMenu(false)}
-                className="mt-1 bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-5 py-2.5 rounded-xl text-sm font-bold text-center">
+              <button type="button" onClick={() => { setMenu(false); setOrderOpen(true); }}
+                className="mt-1 bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-5 py-2.5 rounded-xl text-sm font-bold text-center cursor-pointer">
                 ابدأ معنا
-              </a>
+              </button>
             </motion.div>
           )}
         </AnimatePresence>
@@ -219,11 +243,11 @@ export default function Home() {
                   className="w-full sm:w-auto inline-block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base text-center">
                   شاهد أعمالنا
                 </motion.a>
-                <motion.a href="#تواصل معنا"
+                <motion.button type="button" onClick={() => setOrderOpen(true)}
                   whileHover={{ scale: 1.05, boxShadow: "0 0 28px rgba(0,240,255,.35)" }} whileTap={{ scale: .97 }}
-                  className="w-full sm:w-auto inline-block border border-[#00F0FF] text-[#00F0FF] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base text-center">
+                  className="w-full sm:w-auto inline-block border border-[#00F0FF] text-[#00F0FF] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base text-center cursor-pointer">
                   ابدأ مشروعك
-                </motion.a>
+                </motion.button>
               </motion.div>
             </motion.div>
 
@@ -404,11 +428,11 @@ export default function Home() {
             جاهز لتحويل فكرتك إلى<br /><span className="gold-text">واقع رقمي؟</span>
           </h2>
           <p className="text-gray-400 text-base sm:text-lg mb-8 sm:mb-10">تواصل معنا الآن وسنبني معاً منتجاً يجذب العالم.</p>
-          <motion.a href="#تواصل معنا"
+          <motion.button type="button" onClick={() => setOrderOpen(true)}
             whileHover={{ scale: 1.06, boxShadow: "0 0 40px rgba(212,175,55,.6)" }} whileTap={{ scale: .97 }}
-            className="btn-neon w-full sm:w-auto inline-block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-8 sm:px-14 py-4 sm:py-5 rounded-xl font-bold text-lg sm:text-xl">
+            className="btn-neon w-full sm:w-auto inline-block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-8 sm:px-14 py-4 sm:py-5 rounded-xl font-bold text-lg sm:text-xl cursor-pointer">
             ابدأ الآن 🚀
-          </motion.a>
+          </motion.button>
         </motion.div>
       </section>
 
@@ -419,9 +443,14 @@ export default function Home() {
             <span className="text-[#00F0FF] text-xs font-bold tracking-[.3em] uppercase block mb-3">نحن هنا لك</span>
             <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold gold-text">تواصل معنا</h2>
           </motion.div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-10">
-            {[{ icon: Phone, label: "الهاتف", val: "+967 777306393", ltr: true }, { icon: Mail, label: "الهاتف", val: "+967 775938852", ltr: true }, { icon: MapPin, label: "الموقع", val: "اليمن - صنعاء", ltr: false }].map((c, i) => (
-              <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 mb-6 sm:mb-10">
+            {[
+              { icon: Phone, label: "الهاتف", val: "+967 777306393", ltr: true, href: "tel:+967777306393" },
+              { icon: Phone, label: "الهاتف", val: "+967 775938852", ltr: true, href: "tel:+967775938852" },
+              { icon: Phone, label: "الهاتف", val: "+967 777512656", ltr: true, href: "tel:+967777512656" },
+              { icon: MapPin, label: "الموقع", val: "اليمن - صنعاء", ltr: false },
+            ].map((c, i) => (
+              <motion.a key={i} href={c.href} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}
                 whileHover={{ y: -4, borderColor: "rgba(212,175,55,.4)" }}
                 className="grad-border p-4 sm:p-5 bg-[#0F1A3A] rounded-2xl flex gap-4 items-center border border-white/5">
                 <div className="w-11 h-11 bg-[#D4AF37]/10 rounded-xl flex items-center justify-center shrink-0">
@@ -431,7 +460,7 @@ export default function Home() {
                   <div className="text-xs text-gray-500 mb-1">{c.label}</div>
                   <div className="text-sm font-medium truncate" dir={c.ltr ? "ltr" : undefined}>{c.val}</div>
                 </div>
-              </motion.div>
+              </motion.a>
             ))}
           </div>
 
@@ -446,6 +475,116 @@ export default function Home() {
         </motion.div>
         <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">جميع الحقوق محفوظة © {new Date().getFullYear()} شركة مشير | قيادة • استراتيجية • ريادة</p>
       </footer>
+
+      {/* ORDER / SURVEY MODAL */}
+      <AnimatePresence>
+        {orderOpen && (
+          <motion.div
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+            onClick={() => setOrderOpen(false)}
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95, y: 20 }} animate={{ opacity: 1, scale: 1, y: 0 }} exit={{ opacity: 0, scale: 0.95, y: 20 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#0B132B] border border-[#D4AF37]/30 rounded-3xl p-5 sm:p-8 shadow-2xl relative"
+            >
+              <button
+                type="button"
+                onClick={() => setOrderOpen(false)}
+                aria-label="إغلاق النافذة"
+                className="absolute top-4 left-4 text-gray-400 hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+              >
+                <X size={20} />
+              </button>
+
+              <div className="text-right mb-6">
+                <span className="text-[#00F0FF] text-xs font-bold tracking-[.2em] block mb-1">ابدأ مشروعك</span>
+                <h3 className="text-xl sm:text-2xl font-extrabold gold-text">استبيان طلب مشروع جديد</h3>
+                <p className="text-gray-400 text-xs sm:text-sm mt-1">أكمل البيانات التالية وسيتم تحويل طلبك مباشرة إلى واتساب فريقنا.</p>
+              </div>
+
+              <form onSubmit={handleOrderSubmit} className="space-y-4 text-right">
+                <div>
+                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">الاسم أو اسم النشاط التجاري *</label>
+                  <input
+                    type="text"
+                    required
+                    value={form.name}
+                    onChange={(e) => setForm({ ...form, name: e.target.value })}
+                    placeholder="مثال: شركة مكة للأثاث"
+                    className="w-full bg-[#070D1F] border border-white/10 focus:border-[#D4AF37] rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition-colors"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">رقم الجوال / الواتساب *</label>
+                  <input
+                    type="tel"
+                    required
+                    dir="ltr"
+                    value={form.phone}
+                    onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                    placeholder="+967 777 000 000"
+                    className="w-full bg-[#070D1F] border border-white/10 focus:border-[#D4AF37] rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition-colors text-right"
+                  />
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">نوع الخدمة المطلوبة</label>
+                    <select
+                      value={form.service}
+                      onChange={(e) => setForm({ ...form, service: e.target.value })}
+                      className="w-full bg-[#070D1F] border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors"
+                    >
+                      <option value="تصميم وتطوير موقع إلكتروني">تصميم وتطوير موقع إلكتروني</option>
+                      <option value="متجر إلكتروني">متجر إلكتروني</option>
+                      <option value="تطبيق موبايل (iOS / Android)">تطبيق موبايل (iOS / Android)</option>
+                      <option value="نظام برمجي مخصص (ERP / CRM)">نظام برمجي مخصص (ERP / CRM)</option>
+                      <option value="تسويق رقمي وإدارة منصات">تسويق رقمي وإدارة منصات</option>
+                      <option value="أخرى">أخرى</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">حالة المشروع</label>
+                    <select
+                      value={form.stage}
+                      onChange={(e) => setForm({ ...form, stage: e.target.value })}
+                      className="w-full bg-[#070D1F] border border-white/10 focus:border-[#D4AF37] rounded-xl px-3.5 py-2.5 text-sm text-white outline-none transition-colors"
+                    >
+                      <option value="فكرة جديدة">فكرة جديدة</option>
+                      <option value="مشروع قائم">مشروع قائم</option>
+                      <option value="تطوير نظام حالي">تطوير نظام حالي</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs sm:text-sm font-medium text-gray-300 mb-1.5">تفاصيل المشروع أو الملاحظات</label>
+                  <textarea
+                    rows={3}
+                    value={form.details}
+                    onChange={(e) => setForm({ ...form, details: e.target.value })}
+                    placeholder="اشرح باختصار فكرتك أو متطلباتك..."
+                    className="w-full bg-[#070D1F] border border-white/10 focus:border-[#D4AF37] rounded-xl px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none transition-colors resize-none"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] py-3 sm:py-3.5 rounded-xl font-bold text-sm sm:text-base flex items-center justify-center gap-2 hover:shadow-[0_0_25px_rgba(212,175,55,0.45)] transition-shadow cursor-pointer"
+                >
+                  <MessageCircle size={18} />
+                  <span>إرسال الطلب عبر واتساب</span>
+                </button>
+              </form>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 }
