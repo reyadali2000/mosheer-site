@@ -18,7 +18,7 @@ type WorkItem = {
 
 const WORKS: WorkItem[] = [
   { id: 1, title: "متجر مكة للأثاث والمفروشات", cat: "متجر إلكتروني", desc: "متجر إلكتروني متكامل لعرض وبيع الأثاث والمفروشات بتجربة تسوق عصرية وسلسة.", img: "/works/makkah-furniture.png", tag: "ويب", isLogo: true },
-  { id: 2, title: " متجر عالم العسل", cat: "متجر إلكتروني", desc: "منصة تجارة إلكترونية متكاملة بتصميم عصري.", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80", tag: "ويب" },
+  { id: 2, title: "متجر عالم العسل", cat: "متجر إلكتروني", desc: "منصة تجارة إلكترونية متكاملة بتصميم عصري.", img: "/works/honey-world.png", tag: "ويب", isLogo: true },
   { id: 3, title: "تطبيق حضور", cat: "تطبيق موبايل", desc: "تطبيق إدارة حضور ذكي مرتبط بالموارد البشرية.", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80", tag: "موبايل" },
   { id: 4, title: "منصة مشير", cat: "موقع تعريفي", desc: "صفحة هبوط احترافية تعزز التحويل والمبيعات.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80", tag: "ويب" },
   { id: 5, title: "نظام مبيعات", cat: "تطبيق موبايل", desc: "نظام متكامل لإدارة المخزون ونقاط البيع.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80", tag: "موبايل" },
