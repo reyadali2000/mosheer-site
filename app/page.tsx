@@ -6,11 +6,22 @@ import { useTypewriter, useCounter, useTilt } from "./hooks";
 
 /* ── data ── */
 const WORDS = ["تطبيقات الويب", "تطبيقات الموبايل", "الحلول الرقمية", "تجارب المستخدم"];
-const WORKS = [
-  { id: 1, title: " متجر عالم العسل", cat: "متجر إلكتروني", desc: "منصة تجارة إلكترونية متكاملة بتصميم عصري.", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80", tag: "ويب" },
-  { id: 2, title: "تطبيق حضور", cat: "تطبيق موبايل", desc: "تطبيق إدارة حضور ذكي مرتبط بالموارد البشرية.", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80", tag: "موبايل" },
-  { id: 3, title: "منصة مشير", cat: "موقع تعريفي", desc: "صفحة هبوط احترافية تعزز التحويل والمبيعات.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80", tag: "ويب" },
-  { id: 4, title: "نظام مبيعات", cat: "تطبيق موبايل", desc: "نظام متكامل لإدارة المخزون ونقاط البيع.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80", tag: "موبايل" },
+type WorkItem = {
+  id: number;
+  title: string;
+  cat: string;
+  desc: string;
+  img: string;
+  tag: string;
+  isLogo?: boolean;
+};
+
+const WORKS: WorkItem[] = [
+  { id: 1, title: "متجر مكة للأثاث والمفروشات", cat: "متجر إلكتروني", desc: "متجر إلكتروني متكامل لعرض وبيع الأثاث والمفروشات بتجربة تسوق عصرية وسلسة.", img: "/works/makkah-furniture.png", tag: "ويب", isLogo: true },
+  { id: 2, title: " متجر عالم العسل", cat: "متجر إلكتروني", desc: "منصة تجارة إلكترونية متكاملة بتصميم عصري.", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80", tag: "ويب" },
+  { id: 3, title: "تطبيق حضور", cat: "تطبيق موبايل", desc: "تطبيق إدارة حضور ذكي مرتبط بالموارد البشرية.", img: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=600&q=80", tag: "موبايل" },
+  { id: 4, title: "منصة مشير", cat: "موقع تعريفي", desc: "صفحة هبوط احترافية تعزز التحويل والمبيعات.", img: "https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?w=600&q=80", tag: "ويب" },
+  { id: 5, title: "نظام مبيعات", cat: "تطبيق موبايل", desc: "نظام متكامل لإدارة المخزون ونقاط البيع.", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&q=80", tag: "موبايل" },
 ];
 const SERVICES_DATA = {
   "التقنية": [
@@ -97,10 +108,10 @@ function WorkCard({ w, i }: { w: typeof WORKS[0], i: number }) {
       viewport={{ once: true }} transition={{ duration: .6, delay: i * .12 }}
       style={{ transition: "transform 0.05s linear", transformStyle: "preserve-3d" }}
     >
-      <div className="overflow-hidden h-44 sm:h-52 relative">
-        <img src={w.img} alt={w.title} className="work-img w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F] via-[#070D1F]/30 to-transparent" />
-        <div className="absolute top-3 right-3 bg-[#D4AF37] text-[#070D1F] text-xs font-bold px-3 py-1 rounded-full">{w.cat}</div>
+      <div className={`overflow-hidden h-44 sm:h-52 relative ${w.isLogo ? "bg-white p-4 flex items-center justify-center" : ""}`}>
+        <img src={w.img} alt={w.title} className={`work-img ${w.isLogo ? "max-h-full max-w-full object-contain" : "w-full h-full object-cover"}`} />
+        {!w.isLogo && <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F] via-[#070D1F]/30 to-transparent" />}
+        <div className="absolute top-3 right-3 z-10 bg-[#D4AF37] text-[#070D1F] text-xs font-bold px-3 py-1 rounded-full">{w.cat}</div>
       </div>
       <div className="p-5 sm:p-6">
         <h3 className="text-lg font-bold mb-2 hover:text-[#D4AF37] transition-colors">{w.title}</h3>
