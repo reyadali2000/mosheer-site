@@ -19,6 +19,15 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
 html { scroll-behavior: smooth; }
 
 body {
@@ -167,3 +176,12 @@ body {
 /* ── Image overlay on hover ── */
 .work-img { transition: transform .6s cubic-bezier(.25,.46,.45,.94); }
 .work-card:hover .work-img { transform: scale(1.08); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
