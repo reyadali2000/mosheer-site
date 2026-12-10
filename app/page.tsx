@@ -69,29 +69,6 @@ function Particles() {
   );
 }
 
-/* ── Cursor ── */
-function Cursor() {
-  const [pos, setPos] = useState({ x: 0, y: 0 });
-  const [ring, setRing] = useState({ x: 0, y: 0 });
-  const [hov, setHov] = useState(false);
-  useEffect(() => {
-    const mv = (e: MouseEvent) => {
-      setPos({ x: e.clientX, y: e.clientY });
-      setTimeout(() => setRing({ x: e.clientX, y: e.clientY }), 80);
-      const t = e.target as HTMLElement;
-      setHov(!!(t.closest("button") || t.closest("a") || t.closest(".tilt-card")));
-    };
-    window.addEventListener("mousemove", mv);
-    return () => window.removeEventListener("mousemove", mv);
-  }, []);
-  return (
-    <>
-      <div className={`cursor-dot${hov ? " hover" : ""}`} style={{ left: pos.x, top: pos.y }} />
-      <div className={`cursor-ring${hov ? " hover" : ""}`} style={{ left: ring.x, top: ring.y }} />
-    </>
-  );
-}
-
 /* ── Scroll Progress ── */
 function ScrollProgress() {
   const { scrollYProgress } = useScroll();
@@ -120,12 +97,12 @@ function WorkCard({ w, i }: { w: typeof WORKS[0], i: number }) {
       viewport={{ once: true }} transition={{ duration: .6, delay: i * .12 }}
       style={{ transition: "transform 0.05s linear", transformStyle: "preserve-3d" }}
     >
-      <div className="overflow-hidden h-52 relative">
+      <div className="overflow-hidden h-44 sm:h-52 relative">
         <img src={w.img} alt={w.title} className="work-img w-full h-full object-cover" />
         <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F] via-[#070D1F]/30 to-transparent" />
         <div className="absolute top-3 right-3 bg-[#D4AF37] text-[#070D1F] text-xs font-bold px-3 py-1 rounded-full">{w.cat}</div>
       </div>
-      <div className="p-6">
+      <div className="p-5 sm:p-6">
         <h3 className="text-lg font-bold mb-2 hover:text-[#D4AF37] transition-colors">{w.title}</h3>
         <p className="text-gray-400 text-sm mb-4 leading-relaxed">{w.desc}</p>
         <a href="#" className="inline-flex items-center gap-2 text-[#00F0FF] text-sm font-medium group">
@@ -151,15 +128,17 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-[#070D1F] text-white overflow-x-hidden" dir="rtl">
-      <Cursor />
       <ScrollProgress />
 
       {/* NAV */}
       <motion.nav initial={{ y: -80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ duration: .7, type: "spring", stiffness: 80 }}
-        className="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[95%] max-w-5xl">
-        <div className="px-6 py-3 flex justify-between items-center rounded-2xl bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,.4)]" style={{ background: "rgba(7,13,31,0.7)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", boxShadow: "0 4px 30px rgba(0,0,0,.4),0 0 0 1px rgba(212,175,55,.08),inset 0 1px 0 rgba(255,255,255,.06)" }}>
-          <motion.div whileHover={{ scale: 1.05 }} className="text-2xl font-extrabold gold-text tracking-widest glitch" data-text="مُشيـر">مُشيـر</motion.div>
-          <div className="hidden md:flex gap-8 text-sm">
+        className="fixed top-3 sm:top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] sm:w-[95%] max-w-6xl">
+        <div className="px-4 sm:px-6 py-2.5 sm:py-3 flex justify-between items-center rounded-2xl bg-white/5 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,.4)]" style={{ background: "rgba(7,13,31,0.7)", backdropFilter: "blur(24px)", WebkitBackdropFilter: "blur(24px)", boxShadow: "0 4px 30px rgba(0,0,0,.4),0 0 0 1px rgba(212,175,55,.08),inset 0 1px 0 rgba(255,255,255,.06)" }}>
+          <motion.a href="#الرئيسية" whileHover={{ scale: 1.05 }} className="flex items-center gap-2 sm:gap-3">
+            <img src="/logo.png" alt="شعار مشير" className="h-7 sm:h-9 w-auto object-contain drop-shadow-[0_0_10px_rgba(212,175,55,0.4)]" />
+            <span className="text-xl sm:text-2xl font-extrabold gold-text tracking-widest glitch" data-text="مُشيـر">مُشيـر</span>
+          </motion.a>
+          <div className="hidden md:flex gap-6 lg:gap-8 text-sm">
             {["الرئيسية", "خدماتنا", "أعمالنا", "تواصل معنا"].map(n => (
               <a key={n} href={`#${n}`} className="text-gray-400 hover:text-[#D4AF37] transition-colors relative group">
                 {n}
@@ -171,65 +150,67 @@ export default function Home() {
             href="#تواصل معنا" className="btn-neon hidden md:block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-6 py-2 rounded-lg text-sm font-bold">
             ابدأ معنا
           </motion.a>
-          <button onClick={() => setMenu(!menu)} className="md:hidden text-[#D4AF37]">{menu ? <X size={22} /> : <Menu size={22} />}</button>
+          <button onClick={() => setMenu(!menu)} aria-label={menu ? "إغلاق القائمة" : "فتح القائمة"} className="md:hidden text-[#D4AF37] p-1.5 rounded-lg hover:bg-white/5 transition-colors">{menu ? <X size={22} /> : <Menu size={22} />}</button>
         </div>
         <AnimatePresence>
           {menu && (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }}
-              className="md:hidden overflow-hidden bg-[#0B132B] border-t border-white/5 px-6 flex flex-col gap-4 py-4 text-sm">
+              className="md:hidden overflow-hidden mt-2 rounded-2xl bg-[#0B132B]/95 backdrop-blur-2xl border border-white/10 shadow-[0_8px_32px_rgba(0,0,0,.5)] px-5 flex flex-col gap-3 py-4 text-sm">
               {["الرئيسية", "خدماتنا", "أعمالنا", "تواصل معنا"].map(n => (
-                <a key={n} href={`#${n}`} onClick={() => setMenu(false)} className="text-gray-300 hover:text-[#D4AF37] transition-colors">{n}</a>
+                <a key={n} href={`#${n}`} onClick={() => setMenu(false)} className="text-gray-300 hover:text-[#D4AF37] transition-colors py-1.5 border-b border-white/5 last:border-b-0">{n}</a>
               ))}
+              <a href="#تواصل معنا" onClick={() => setMenu(false)}
+                className="mt-1 bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-5 py-2.5 rounded-xl text-sm font-bold text-center">
+                ابدأ معنا
+              </a>
             </motion.div>
           )}
         </AnimatePresence>
       </motion.nav>
 
       {/* HERO */}
-      <section id="الرئيسية" ref={heroRef} className="relative min-h-screen flex items-center px-6 overflow-hidden pt-28 pb-16">
+      <section id="الرئيسية" ref={heroRef} className="relative min-h-screen flex items-center px-4 sm:px-6 lg:px-8 overflow-hidden pt-24 sm:pt-28 pb-16 sm:pb-20">
         <div className="absolute inset-0 pointer-events-none">
-          <motion.div className="absolute top-1/3 left-1/3 w-96 h-96 rounded-full"
+          <motion.div className="absolute top-1/3 left-1/3 w-64 sm:w-96 h-64 sm:h-96 rounded-full"
             style={{ background: "#D4AF37", filter: "blur(130px)", opacity: .07 }}
             animate={{ scale: [1, 1.2, 1], x: [0, 40, 0] }} transition={{ duration: 9, repeat: Infinity }} />
-          <motion.div className="absolute bottom-1/4 right-1/4 w-80 h-80 rounded-full"
+          <motion.div className="absolute bottom-1/4 right-1/4 w-56 sm:w-80 h-56 sm:h-80 rounded-full"
             style={{ background: "#00F0FF", filter: "blur(120px)", opacity: .06 }}
             animate={{ scale: [1.2, 1, 1.2], x: [0, -30, 0] }} transition={{ duration: 11, repeat: Infinity }} />
         </div>
         <Particles />
 
         <div className="relative z-10 w-full max-w-7xl mx-auto">
-          <div className="flex flex-col-reverse md:flex-row items-center gap-12 md:gap-20">
+          <div className="flex flex-col-reverse lg:flex-row items-center gap-10 sm:gap-12 lg:gap-20">
 
             {/* RIGHT: Text */}
-            <motion.div style={{ y: heroY }} className="flex-1 text-right -mt-56">
+            <motion.div style={{ y: heroY }} className="flex-1 text-center lg:text-right mt-0">
               <motion.div initial={{ opacity: 0, x: 30 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: .3 }}
-                className="inline-flex items-center gap-2 bg-white/5 border border-[#D4AF37]/30 rounded-full px-5 py-2 text-sm text-[#D4AF37] mb-6">
+                className="inline-flex items-center gap-2 bg-white/5 border border-[#D4AF37]/30 rounded-full px-4 sm:px-5 py-2 text-xs sm:text-sm text-[#D4AF37] mb-5 sm:mb-6">
                 <Star size={13} fill="#D4AF37" /> نصنع التميز الرقمي بكل احترافية
               </motion.div>
 
-              <motion.h1 className="text-4xl md:text-6xl font-extrabold leading-snug mb-6"
+              <motion.h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-snug mb-5 sm:mb-6"
                 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>
                 لا نكتفي بكتابة الأكواد..<br />
                 <span className="gold-text">بل نبني لك مستقبلاً رقمياً.</span>
               </motion.h1>
 
-              <motion.p className="text-gray-400 text-base md:text-lg leading-relaxed mb-6"
+              <motion.p className="text-gray-400 text-sm sm:text-base md:text-lg leading-relaxed mb-7 sm:mb-8 max-w-2xl mx-auto lg:mx-0"
                 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .5 }}>
                 في <span className="text-white font-semibold">مشير (Mosheer)</span>، لا نبني مجرد أكواد، بل نصنع حلولاً برمجية متكاملة تضمن لعملك الاستمرارية والنمو. من برمجة التطبيقات الذكية إلى بناء الأنظمة السحابية المتينة.
               </motion.p>
 
-              <motion.div className="flex flex-col sm:flex-row gap-4 justify-start"
+              <motion.div className="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center lg:justify-start"
                 initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 1.1, duration: .6 }}>
                 <motion.a href="#أعمالنا"
                   whileHover={{ scale: 1.05, boxShadow: "0 0 28px rgba(212,175,55,.6)" }} whileTap={{ scale: .97 }}
-                  style={{ display: "inline-block" }}
-                  className="bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-10 py-4 rounded-xl font-bold text-base text-center">
+                  className="w-full sm:w-auto inline-block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base text-center">
                   شاهد أعمالنا
                 </motion.a>
                 <motion.a href="#تواصل معنا"
                   whileHover={{ scale: 1.05, boxShadow: "0 0 28px rgba(0,240,255,.35)" }} whileTap={{ scale: .97 }}
-                  style={{ display: "inline-block" }}
-                  className="border border-[#00F0FF] text-[#00F0FF] px-10 py-4 rounded-xl font-bold text-base text-center">
+                  className="w-full sm:w-auto inline-block border border-[#00F0FF] text-[#00F0FF] px-8 sm:px-10 py-3.5 sm:py-4 rounded-xl font-bold text-sm sm:text-base text-center">
                   ابدأ مشروعك
                 </motion.a>
               </motion.div>
@@ -240,15 +221,15 @@ export default function Home() {
               initial={{ opacity: 0, scale: .7, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: 0 }}
               transition={{ type: "spring", stiffness: 80, delay: .2 }}>
               <div className="relative flex items-center justify-center">
-                <motion.div className="absolute w-72 h-72 rounded-full border border-[#D4AF37]/20"
+                <motion.div className="absolute w-48 h-48 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-full border border-[#D4AF37]/20"
                   animate={{ rotate: 360 }} transition={{ duration: 18, repeat: Infinity, ease: "linear" }} />
-                <motion.div className="absolute w-60 h-60 rounded-full border border-[#00F0FF]/15"
+                <motion.div className="absolute w-40 h-40 sm:w-52 sm:h-52 md:w-60 md:h-60 rounded-full border border-[#00F0FF]/15"
                   animate={{ rotate: -360 }} transition={{ duration: 13, repeat: Infinity, ease: "linear" }} />
-                <motion.div className="absolute w-80 h-80 rounded-full"
+                <motion.div className="absolute w-56 h-56 sm:w-72 sm:h-72 md:w-80 md:h-80 rounded-full"
                   style={{ background: "radial-gradient(circle,rgba(212,175,55,.12),transparent 70%)" }}
                   animate={{ scale: [1, 1.1, 1] }} transition={{ duration: 4, repeat: Infinity }} />
                 <img src="/logo.png" alt="شعار مشير"
-                  className="w-56 md:w-72 relative z-10 drop-shadow-[0_0_30px_rgba(0,240,255,.35)]"
+                  className="w-40 sm:w-52 md:w-64 lg:w-72 relative z-10 drop-shadow-[0_0_28px_rgba(212,175,55,.45)]"
                   onError={(e) => { (e.target as HTMLImageElement).style.display = "none" }} />
               </div>
             </motion.div>
@@ -256,7 +237,7 @@ export default function Home() {
           </div>
         </div>
 
-        <motion.div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-[#D4AF37]/50"
+        <motion.div className="absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 text-[#D4AF37]/50"
           animate={{ y: [0, 12, 0] }} transition={{ repeat: Infinity, duration: 2 }}>
           <ChevronDown size={30} />
         </motion.div>
@@ -264,10 +245,10 @@ export default function Home() {
 
 
       {/* STATS */}
-      <section className="py-20 relative overflow-hidden">
+      <section className="py-12 md:py-20 relative overflow-hidden">
         <div className="divider mb-0" />
-        <div className="bg-[#0B132B]/60 py-16 backdrop-blur-sm">
-          <div className="max-w-5xl mx-auto px-6 grid grid-cols-2 md:grid-cols-4 gap-10">
+        <div className="bg-[#0B132B]/60 py-10 md:py-16 backdrop-blur-sm">
+          <div className="max-w-5xl mx-auto px-4 sm:px-6 grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-10">
             {STATS.map((s, i) => (
               <motion.div key={i} initial={{ opacity: 0, scale: .8 }} whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }} transition={{ delay: i * .1, type: "spring" }}>
@@ -280,36 +261,36 @@ export default function Home() {
       </section>
 
       {/* WHY US */}
-      <section className="py-24 max-w-7xl mx-auto px-6">
-        <motion.div className="text-center mb-20" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-4 relative inline-block">
+      <section className="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <motion.div className="text-center mb-14 md:mb-20" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-4 relative inline-block">
             لماذا مُشيـر؟
             <svg className="absolute w-full h-3 -bottom-4 left-0 text-gray-500/50" viewBox="0 0 100 10" preserveAspectRatio="none">
               <path d="M0 5 Q 50 15 100 5" stroke="currentColor" strokeWidth="2" fill="transparent" />
             </svg>
           </h2>
-          <p className="text-gray-400 mt-6 text-lg font-medium">نحن لا ننافس.. وصلنا لرتبة مشير بالفعل</p>
+          <p className="text-gray-400 mt-6 text-base sm:text-lg font-medium">نحن لا ننافس.. وصلنا لرتبة مشير بالفعل</p>
         </motion.div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-6 lg:gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 md:gap-8 lg:gap-10">
           {WHY_US.map((w, i) => (
             <motion.div key={w.id}
               initial={{ opacity: 0, y: 50 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.2, duration: 0.6 }}
-              className="relative h-[480px] w-full group"
+              className="relative h-[410px] sm:h-[440px] lg:h-[480px] w-full group"
             >
               {/* Image box on the left */}
-              <div className="absolute top-0 left-0 w-[85%] h-[320px] rounded-[2rem] overflow-hidden border border-white/5">
+              <div className="absolute top-0 left-0 w-[85%] h-[260px] sm:h-[290px] lg:h-[320px] rounded-[2rem] overflow-hidden border border-white/5">
                 <img src={w.img} alt={w.title} className="w-full h-full object-cover grayscale opacity-60 group-hover:grayscale-0 group-hover:opacity-100 transition-all duration-700 group-hover:scale-110" />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#070D1F] via-transparent to-transparent opacity-90" />
               </div>
 
               {/* Text box on the right */}
-              <div className="absolute bottom-6 right-0 w-[90%] bg-[#0B132B]/95 backdrop-blur-md border border-white/10 rounded-[2rem] p-8 shadow-2xl transition-all duration-500 group-hover:border-[#D4AF37]/40 group-hover:-translate-y-2">
-                <h3 className="text-xl font-bold mb-3 text-white group-hover:text-[#D4AF37] transition-colors">{w.title}</h3>
+              <div className="absolute bottom-6 right-0 w-[90%] bg-[#0B132B]/95 backdrop-blur-md border border-white/10 rounded-[2rem] p-5 sm:p-8 shadow-2xl transition-all duration-500 group-hover:border-[#D4AF37]/40 group-hover:-translate-y-2">
+                <h3 className="text-lg sm:text-xl font-bold mb-2 sm:mb-3 text-white group-hover:text-[#D4AF37] transition-colors">{w.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed">{w.desc}</p>
 
                 {/* Number Badge */}
-                <div className="absolute -bottom-6 left-8 w-14 h-14 bg-[#070D1F] border border-white/10 rounded-2xl flex items-center justify-center font-black text-xl text-white shadow-lg group-hover:border-[#D4AF37]/50 group-hover:text-[#D4AF37] transition-colors duration-500">
+                <div className="absolute -bottom-5 sm:-bottom-6 left-5 sm:left-8 w-12 h-12 sm:w-14 sm:h-14 bg-[#070D1F] border border-white/10 rounded-2xl flex items-center justify-center font-black text-lg sm:text-xl text-white shadow-lg group-hover:border-[#D4AF37]/50 group-hover:text-[#D4AF37] transition-colors duration-500">
                   {w.id}
                 </div>
               </div>
@@ -319,25 +300,25 @@ export default function Home() {
       </section>
 
       {/* SERVICES */}
-      <section id="خدماتنا" className="py-24 max-w-5xl mx-auto px-6 relative">
-        <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 relative inline-block">
+      <section id="خدماتنا" className="py-16 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 relative">
+        <motion.div className="text-center mb-12 md:mb-16" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold text-white mb-6 relative inline-block">
             خدماتنا
             <svg className="absolute w-full h-3 -bottom-4 left-0 text-gray-500/50" viewBox="0 0 100 10" preserveAspectRatio="none">
               <path d="M0 5 Q 50 15 100 5" stroke="currentColor" strokeWidth="2" fill="transparent" />
             </svg>
           </h2>
-          <h3 className="text-xl md:text-2xl font-bold mt-8 mb-4">حلول متكاملة لنموك الرقمي</h3>
+          <h3 className="text-lg sm:text-xl md:text-2xl font-bold mt-8 mb-4">حلول متكاملة لنموك الرقمي</h3>
           <p className="text-gray-400 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
             من بناء الهوية إلى السيطرة على المحركات، ومن إدارة المنصات إلى نجاح الحملات وارتفاع المبيعات، نغطي كل جوانب معركتك الرقمية
           </p>
         </motion.div>
 
         {/* TABS */}
-        <div className="flex flex-wrap justify-center gap-8 md:gap-14 mb-14 border-b border-white/5 pb-5">
+        <div className="flex flex-wrap justify-center gap-4 sm:gap-8 md:gap-14 mb-10 md:mb-14 border-b border-white/5 pb-4 sm:pb-5">
           {Object.keys(SERVICES_DATA).map(cat => (
             <button key={cat} onClick={() => setServiceCat(cat)}
-              className={`text-lg md:text-xl font-bold transition-all relative pb-3 ${serviceCat === cat ? "text-white" : "text-[#4A5568] hover:text-gray-300"}`}>
+              className={`text-base sm:text-lg md:text-xl font-bold transition-all relative pb-2.5 sm:pb-3 ${serviceCat === cat ? "text-white" : "text-[#4A5568] hover:text-gray-300"}`}>
               {cat}
               {serviceCat === cat && (
                 <motion.div layoutId="serviceTab" className="absolute bottom-0 left-0 right-0 h-1 bg-white rounded-t-full" />
@@ -347,24 +328,24 @@ export default function Home() {
         </div>
 
         {/* CARDS GRID */}
-        <div className="relative min-h-[400px]">
+        <div className="relative min-h-[340px] md:min-h-[400px]">
           <AnimatePresence mode="wait">
             <motion.div key={serviceCat} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -20 }} transition={{ duration: 0.3 }}
-              className="grid grid-cols-1 md:grid-cols-3 gap-6"
+              className="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-6"
             >
               {SERVICES_DATA[serviceCat as keyof typeof SERVICES_DATA].map((s, i) => (
-                <div key={s.id} className={`${s.cols} ${s.rows} bg-[#0A1020]/80 border border-white/5 rounded-3xl p-8 relative group overflow-hidden hover:border-white/10 transition-colors backdrop-blur-sm`}>
+                <div key={s.id} className={`${s.cols} ${s.rows} bg-[#0A1020]/80 border border-white/5 rounded-3xl p-6 sm:p-8 relative group overflow-hidden hover:border-white/10 transition-colors backdrop-blur-sm`}>
 
                   {/* Subtle diagonal striped background for card */}
                   <div className="absolute inset-0 opacity-[0.03] bg-[repeating-linear-gradient(45deg,transparent,transparent_10px,#fff_10px,#fff_11px)] pointer-events-none" />
 
                   <div className="relative z-10 h-full flex flex-col justify-center">
-                    <div className="absolute top-0 left-0 w-12 h-12 bg-[#1A2235] rounded-xl flex items-center justify-center border border-white/5 group-hover:scale-110 transition-transform">
+                    <div className="absolute top-0 left-0 w-11 h-11 sm:w-12 sm:h-12 bg-[#1A2235] rounded-xl flex items-center justify-center border border-white/5 group-hover:scale-110 transition-transform">
                       <s.icon size={20} className="text-gray-300" />
                     </div>
 
-                    <div className="mt-16 text-right">
-                      <h4 className="text-xl md:text-2xl font-bold text-white mb-3 group-hover:text-white transition-colors">{s.title}</h4>
+                    <div className="mt-14 sm:mt-16 text-right">
+                      <h4 className="text-lg sm:text-xl md:text-2xl font-bold text-white mb-2.5 sm:mb-3 group-hover:text-white transition-colors">{s.title}</h4>
                       <p className="text-gray-400 text-sm leading-relaxed">{s.desc}</p>
                     </div>
                   </div>
@@ -376,25 +357,25 @@ export default function Home() {
       </section>
 
       {/* WORKS */}
-      <section id="أعمالنا" className="py-24 bg-[#0B132B]/40">
-        <div className="max-w-7xl mx-auto px-6">
-          <motion.div className="text-center mb-12" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+      <section id="أعمالنا" className="py-16 md:py-24 bg-[#0B132B]/40">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <motion.div className="text-center mb-10 md:mb-12" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <span className="text-[#00F0FF] text-xs font-bold tracking-[.3em] uppercase block mb-3">ما أنجزناه</span>
-            <h2 className="text-4xl md:text-5xl font-extrabold gold-text mb-4">أعمالنا</h2>
-            <p className="text-gray-400 max-w-xl mx-auto">نماذج حقيقية تعكس خبرتنا وشغفنا بالتميز الرقمي.</p>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold gold-text mb-4">أعمالنا</h2>
+            <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto">نماذج حقيقية تعكس خبرتنا وشغفنا بالتميز الرقمي.</p>
           </motion.div>
-          <div className="flex justify-center gap-3 mb-10 flex-wrap">
+          <div className="flex justify-center gap-3 mb-8 md:mb-10 flex-wrap">
             {["الكل", "ويب", "موبايل"].map(f => (
               <motion.button key={f} onClick={() => setFilter(f)}
                 whileHover={{ scale: 1.05 }} whileTap={{ scale: .97 }}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all ${filter === f ? "bg-[#D4AF37] text-[#070D1F] shadow-[0_0_15px_rgba(212,175,55,.4)]" : "border border-white/10 text-gray-400 hover:border-[#D4AF37] hover:text-[#D4AF37]"}`}>
+                className={`px-5 sm:px-6 py-2 rounded-full text-sm font-medium transition-all ${filter === f ? "bg-[#D4AF37] text-[#070D1F] shadow-[0_0_15px_rgba(212,175,55,.4)]" : "border border-white/10 text-gray-400 hover:border-[#D4AF37] hover:text-[#D4AF37]"}`}>
                 {f}
               </motion.button>
             ))}
           </div>
           <AnimatePresence mode="wait">
             <motion.div key={filter} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: .3 }}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8">
               {filtered.map((w, i) => <WorkCard key={w.id} w={w} i={i} />)}
             </motion.div>
           </AnimatePresence>
@@ -402,42 +383,42 @@ export default function Home() {
       </section>
 
       {/* CTA */}
-      <section className="py-28 px-6 text-center relative overflow-hidden">
+      <section className="py-16 sm:py-24 md:py-28 px-4 sm:px-6 text-center relative overflow-hidden">
         <motion.div className="absolute inset-0 pointer-events-none"
           animate={{ background: ["radial-gradient(circle at 30% 50%,rgba(212,175,55,.06),transparent 60%)", "radial-gradient(circle at 70% 50%,rgba(0,240,255,.06),transparent 60%)", "radial-gradient(circle at 30% 50%,rgba(212,175,55,.06),transparent 60%)"] }}
           transition={{ duration: 6, repeat: Infinity }} />
         <motion.div className="max-w-2xl mx-auto relative z-10"
           initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-          <h2 className="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold mb-5 sm:mb-6 leading-tight">
             جاهز لتحويل فكرتك إلى<br /><span className="gold-text">واقع رقمي؟</span>
           </h2>
-          <p className="text-gray-400 text-lg mb-10">تواصل معنا الآن وسنبني معاً منتجاً يجذب العالم.</p>
+          <p className="text-gray-400 text-base sm:text-lg mb-8 sm:mb-10">تواصل معنا الآن وسنبني معاً منتجاً يجذب العالم.</p>
           <motion.a href="#تواصل معنا"
             whileHover={{ scale: 1.06, boxShadow: "0 0 40px rgba(212,175,55,.6)" }} whileTap={{ scale: .97 }}
-            className="btn-neon inline-block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-14 py-5 rounded-xl font-bold text-xl">
+            className="btn-neon w-full sm:w-auto inline-block bg-gradient-to-r from-[#D4AF37] to-[#b5952f] text-[#070D1F] px-8 sm:px-14 py-4 sm:py-5 rounded-xl font-bold text-lg sm:text-xl">
             ابدأ الآن 🚀
           </motion.a>
         </motion.div>
       </section>
 
       {/* CONTACT */}
-      <section id="تواصل معنا" className="py-24 bg-[#0B132B]/60 border-t border-white/5">
-        <div className="max-w-5xl mx-auto px-6">
-          <motion.div className="text-center mb-16" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
+      <section id="تواصل معنا" className="py-16 md:py-24 bg-[#0B132B]/60 border-t border-white/5">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          <motion.div className="text-center mb-10 md:mb-16" initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <span className="text-[#00F0FF] text-xs font-bold tracking-[.3em] uppercase block mb-3">نحن هنا لك</span>
-            <h2 className="text-4xl md:text-5xl font-extrabold gold-text">تواصل معنا</h2>
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-extrabold gold-text">تواصل معنا</h2>
           </motion.div>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
-            {[{ icon: Phone, label: "الهاتف", val: "+967 777306393" }, { icon: Mail, label: "الهاتف", val: "+967 775938852" }, { icon: MapPin, label: "الموقع", val: " اليمن - صنعاء " }].map((c, i) => (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5 mb-6 sm:mb-10">
+            {[{ icon: Phone, label: "الهاتف", val: "+967 777306393", ltr: true }, { icon: Mail, label: "الهاتف", val: "+967 775938852", ltr: true }, { icon: MapPin, label: "الموقع", val: "اليمن - صنعاء", ltr: false }].map((c, i) => (
               <motion.div key={i} initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * .12 }}
                 whileHover={{ y: -4, borderColor: "rgba(212,175,55,.4)" }}
-                className="grad-border p-5 bg-[#0F1A3A] rounded-2xl flex gap-4 items-center border border-white/5">
+                className="grad-border p-4 sm:p-5 bg-[#0F1A3A] rounded-2xl flex gap-4 items-center border border-white/5">
                 <div className="w-11 h-11 bg-[#D4AF37]/10 rounded-xl flex items-center justify-center shrink-0">
                   <c.icon size={18} className="text-[#D4AF37]" />
                 </div>
-                <div>
+                <div className="min-w-0">
                   <div className="text-xs text-gray-500 mb-1">{c.label}</div>
-                  <div className="text-sm font-medium">{c.val}</div>
+                  <div className="text-sm font-medium truncate" dir={c.ltr ? "ltr" : undefined}>{c.val}</div>
                 </div>
               </motion.div>
             ))}
@@ -447,9 +428,12 @@ export default function Home() {
       </section>
 
       {/* FOOTER */}
-      <footer className="py-8 border-t border-white/5 text-center">
-        <motion.div whileHover={{ scale: 1.05 }} className="text-2xl font-extrabold gold-text mb-3 inline-block glitch" data-text="مُشيـر">مُشيـر</motion.div>
-        <p className="text-gray-600 text-sm">جميع الحقوق محفوظة © {new Date().getFullYear()} شركة مشير | قيادة • استراتيجية • ريادة</p>
+      <footer className="py-8 px-4 border-t border-white/5 text-center">
+        <motion.div whileHover={{ scale: 1.05 }} className="inline-flex flex-col items-center mb-3">
+          <img src="/logo.png" alt="شعار مشير" className="h-10 sm:h-12 w-auto object-contain mb-2 drop-shadow-[0_0_14px_rgba(212,175,55,0.35)]" />
+          <div className="text-xl sm:text-2xl font-extrabold gold-text glitch" data-text="مُشيـر">مُشيـر</div>
+        </motion.div>
+        <p className="text-gray-600 text-xs sm:text-sm leading-relaxed">جميع الحقوق محفوظة © {new Date().getFullYear()} شركة مشير | قيادة • استراتيجية • ريادة</p>
       </footer>
     </main>
   );

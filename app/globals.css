@@ -26,28 +26,7 @@ body {
   color: #F8F9FA;
   font-family: var(--font-sans), Arial, sans-serif;
   overflow-x: hidden;
-  cursor: none;
 }
-
-/* ── Custom Cursor ── */
-.cursor-dot {
-  width: 8px; height: 8px;
-  background: var(--gold);
-  border-radius: 50%;
-  position: fixed; pointer-events: none; z-index: 9999;
-  transform: translate(-50%, -50%);
-  transition: transform 0.1s, width 0.2s, height 0.2s, background 0.2s;
-}
-.cursor-ring {
-  width: 36px; height: 36px;
-  border: 1.5px solid var(--cyan);
-  border-radius: 50%;
-  position: fixed; pointer-events: none; z-index: 9998;
-  transform: translate(-50%, -50%);
-  transition: transform 0.15s ease-out, width 0.25s, height 0.25s, border-color 0.25s;
-}
-.cursor-dot.hover { width: 14px; height: 14px; background: var(--cyan); }
-.cursor-ring.hover { width: 56px; height: 56px; border-color: var(--gold); }
 
 /* ── Scroll Progress ── */
 .scroll-bar {
